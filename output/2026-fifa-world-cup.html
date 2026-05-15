@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en" data-event-type="sports">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 FIFA World Cup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #CE1126;
+      --accent:  #007A5E;
+      --text-on-primary: white;
+      --primary-10: color-mix(in srgb, var(--primary) 10%, white);
+      --primary-20: color-mix(in srgb, var(--primary) 20%, white);
+    }
+
+    * { font-family: 'Inter', system-ui, sans-serif; }
+
+    @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.25} }
+    .urgency-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+    /* Timeline connector */
+    .tl-item { position: relative; padding-left: 2rem; }
+    .tl-item:not(:last-child)::before {
+      content: ''; position: absolute; left: 9px; top: 22px;
+      bottom: -1.5rem; width: 2px;
+      background: linear-gradient(to bottom, var(--primary) 0%, transparent 100%);
+      opacity: .3;
+    }
+
+    /* Entity panel scroll */
+    .entity-scroll {
+      max-height: 340px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+    }
+    .entity-scroll::-webkit-scrollbar { width: 4px; }
+    .entity-scroll::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; opacity: .4; }
+
+    /* Card lift */
+    .lift { transition: transform .18s ease, box-shadow .18s ease; }
+    .lift:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.10); }
+
+    /* Verdicts */
+    .v-better   { color: #16a34a; }
+    .v-worse    { color: #dc2626; }
+    .v-similar  { color: #6b7280; }
+    .v-diff     { color: #2563eb; }
+
+    /* Status pills */
+    .s-upcoming  { background:#eff6ff; color:#1d4ed8; }
+    .s-live      { background:#f0fdf4; color:#15803d; }
+    .s-completed { background:#f9fafb; color:#6b7280; }
+    .s-cancelled { background:#fef2f2; color:#dc2626; }
+
+    /* Significance dots */
+    .sig-high   { background: var(--primary); }
+    .sig-medium { background: var(--accent); opacity:.7; }
+    .sig-low    { background: #d1d5db; }
+
+    /* Accent border top on cards */
+    .card-accent { border-top: 2px solid var(--primary); }
+
+    /* Hero image */
+    .hero-img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top; }
+
+    /* Fact strip */
+    .fact-strip { border-bottom: 1px solid #e5e7eb; background: #fff; }
+    .fact-strip-scroll { display:flex; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; }
+    .fact-strip-scroll::-webkit-scrollbar { display:none; }
+    .fact-cell { flex:1 0 160px; max-width:220px; }
+
+    /* Logo image in entity */
+    .entity-logo {
+      width:32px; height:32px; border-radius:6px;
+      object-fit:contain; background:#f9fafb;
+      border:1px solid #e5e7eb; flex-shrink:0;
+    }
+
+    /* Source favicon */
+    .src-fav { width:16px; height:16px; border-radius:3px; flex-shrink:0; }
+
+    /* Participant card image */
+    .pcart-img { width:100%;height:140px;object-fit:cover;background:#f3f4f6; }
+  </style>
+</head>
+<body class="bg-[#f7f8fa] text-gray-900" style="font-family:'Inter',sans-serif;">
+
+<!-- ═══════════════════════════════════════ HEADER ═══════════════════════════ -->
+
+
+<header class="relative overflow-hidden" style="background:var(--primary);min-height:340px;">
+  
+  <img src="https://fwctimes.com/wp-content/uploads/2026/02/Estadio-Azteca-World-Cup-2026.webp" alt="" class="hero-img" style="opacity:.4;object-position:center 25%;" onerror="this.style.display='none'">
+  
+  <div class="absolute inset-0" style="background:linear-gradient(to right,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 100%)"></div>
+  <div class="relative max-w-5xl mx-auto px-6 py-10">
+    <div class="flex flex-wrap items-center gap-2 mb-5">
+      <span class="text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20">Sports</span>
+      
+      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-white border border-white/20">UPCOMING</span>
+      
+      <span class="ml-auto text-xs text-white/50 tabular-nums">2026-05-14</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight mb-3 tracking-tight">2026 FIFA World Cup</h1>
+    <p class="text-lg text-white/75 font-medium max-w-2xl leading-relaxed">The Greatest Show on Earth Kicks Off at Estadio Azteca</p>
+  </div>
+</header>
+
+
+
+<!-- ══════════════════════════ KEY FACTS STRIP ════════════════════════════ -->
+<div class="fact-strip sticky top-0 z-20 shadow-sm">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="fact-strip-scroll divide-x divide-gray-100">
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Opening Match</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Mexico vs. South Africa</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Tournament Dates</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">June 11 – July 19, 2026</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Total Teams</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">48 nations across 12 groups</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Total Matches</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">104 matches across 16 host cities</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Host Countries</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">USA, Canada &amp; Mexico</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Final Venue</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">New York New Jersey Stadium, July 19</div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ MAIN CONTENT ══════════════════════════════ -->
+<main class="max-w-5xl mx-auto px-6 py-8 space-y-6">
+
+  <!-- Summary + Entities row -->
+  <div class="grid lg:grid-cols-3 gap-5">
+
+    <!-- Summary -->
+    <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm card-accent">
+      <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Overview</p>
+      <p class="text-gray-700 leading-relaxed text-[15px]">The 2026 FIFA World Cup opens on June 11 at Estadio Azteca in Mexico City, with host nation Mexico facing South Africa in a historic match at the first stadium ever to host three FIFA World Cups. The expanded 48-team tournament spans 16 host cities across the United States, Canada, and Mexico, featuring 104 matches over 39 days. The final is set for July 19 at MetLife Stadium (rebranded as New York New Jersey Stadium) in East Rutherford, New Jersey.</p>
+    </div>
+
+    <!-- Key Players — scrollable when tall -->
+    <div class="bg-white rounded-2xl shadow-sm card-accent flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-100 shrink-0 flex items-center justify-between">
+        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Key Players</p>
+        
+        <span class="text-[10px] text-gray-400">scroll ↓</span>
+        
+      </div>
+      <div class="entity-scroll divide-y divide-gray-50">
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/fifa.com"
+               alt="FIFA"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=fifa.com&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">FIFA</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Governing body and tournament organizer</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Organizing the FIFA World Cup since 1930</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--accent);opacity:.7">
+            E
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Estadio Azteca</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Opening match venue</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">First stadium to host three FIFA World Cups (1970, 1986, 2026)</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--accent);opacity:.7">
+            M
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Mexico</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Co-host nation and Group A participant</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Playing the opening match against South Africa on June 11</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--accent);opacity:.7">
+            S
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">South Africa</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Group A participant and opening match opponent</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Facing Mexico in the tournament&#39;s opening game at Estadio Azteca</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/ussoccer.com"
+               alt="United States Soccer Federation"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=ussoccer.com&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">United States Soccer Federation</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Co-host nation governing body</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Hosting 78 of 104 matches across 11 US cities</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/canadasoccer.com"
+               alt="Canada Soccer"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=canadasoccer.com&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Canada Soccer</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Co-host nation governing body</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Hosting matches in Toronto and Vancouver; Canada plays in Group B</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--accent);opacity:.7">
+            M
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">MetLife Stadium</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Final venue</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Hosting the World Cup Final on July 19, rebranded as New York New Jersey Stadium</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/foxsports.com"
+               alt="FOX Sports"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=foxsports.com&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">FOX Sports</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">English-language broadcast partner</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Airing all 104 matches live across FOX and FS1 networks</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ DYNAMIC SECTIONS ════════════ -->
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Key Match Schedule</h2>
+    </div>
+    <div class="divide-y divide-gray-50">
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">June 11, 2026</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">3:00 PM ET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Mexico vs. South Africa (Group A)</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Opening match of the 2026 FIFA World Cup. Opening ceremony begins 90 minutes before kickoff at 11:30 AM local time.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Estadio Azteca, Mexico City
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">June 11, 2026</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">10:00 PM ET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Korea Republic vs. Czechia (Group A)</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Second Group A fixture on opening day.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Estadio Akron, Guadalajara, Mexico
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">June 12, 2026</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">9:00 PM ET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">United States vs. Paraguay</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">USA opens their World Cup campaign. Match streams free on Tubi.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            SoFi Stadium, Inglewood, California
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">June 12, 2026</div>
+          
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Canada vs. Bosnia and Herzegovina (Group B)</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Canada opens their home World Cup campaign.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            BMO Field, Toronto, Canada
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">June 15, 2026</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">12:00 PM ET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Spain vs. Cape Verde (Group H)</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Defending champions Spain open their tournament.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Mercedes-Benz Stadium, Atlanta
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">June 18, 2026</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">9:00 PM ET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Mexico vs. Korea Republic (Group A)</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Mexico&#39;s second group stage match.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Estadio Akron, Guadalajara, Mexico
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">June 24, 2026</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">9:00 PM ET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Czechia vs. Mexico (Group A)</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Final Group A match for Mexico.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Estadio Azteca, Mexico City
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">July 14, 2026</div>
+          
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Semifinals</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Two semifinal matches at AT&amp;T Stadium (Arlington, TX) and Mercedes-Benz Stadium (Atlanta, GA).</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            AT&amp;T Stadium / Mercedes-Benz Stadium
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">July 19, 2026</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">3:00 PM ET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">FIFA World Cup Final</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">The championship match concludes the 2026 FIFA World Cup.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            New York New Jersey Stadium, East Rutherford, New Jersey
+          </p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100 flex items-baseline gap-3">
+      <h2 class="text-[15px] font-bold text-gray-900">Key Teams &amp; Participants</h2>
+      <span class="text-[11px] text-gray-400">8 National Teams</span>
+    </div>
+    <div class="p-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/mx.png"
+                 alt="Mexico"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Mexico</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">MX</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Co-host nation, Group A</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Host of the tournament&#39;s opening match against South Africa at Estadio Azteca. Mexico plays three of its group games on home soil across Mexico City, Guadalajara, and Monterrey.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-gray-100 text-gray-500">
+                Group A
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/za.png"
+                 alt="South Africa"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">South Africa</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">ZA</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Opening match opponent, Group A</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Faces Mexico in the historic opening match at Estadio Azteca. South Africa previously hosted the 2010 FIFA World Cup.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-gray-100 text-gray-500">
+                Group A
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/us.png"
+                 alt="United States"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">United States</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">US</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Co-host nation</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Host of 78 of 104 matches across 11 cities. The USMNT opens against Paraguay on June 12 at SoFi Stadium and also faces Australia and Türkiye in the group stage.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-gray-100 text-gray-500">
+                Group Stage
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/ca.png"
+                 alt="Canada"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Canada</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">CA</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Co-host nation, Group B</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Hosting matches in Toronto and Vancouver. Canada opens Group B play against Bosnia and Herzegovina at BMO Field in Toronto.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-gray-100 text-gray-500">
+                Group B
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/ar.png"
+                 alt="Argentina"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Argentina</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">AR</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Defending World Cup champion</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Defending champions entering the tournament as one of the favorites. Players include a star-studded squad with fixtures at multiple US venues including Dallas.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-gray-100 text-gray-500">
+                Group Stage
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/es.png"
+                 alt="Spain"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Spain</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">ES</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Group H participant</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Spain is in Group H with Cape Verde, Saudi Arabia, and Uruguay. Opens against Cape Verde at Mercedes-Benz Stadium on June 15.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-gray-100 text-gray-500">
+                Group H
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/br.png"
+                 alt="Brazil"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Brazil</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">BR</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Tournament contender</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Five-time World Cup winners with a large squad named including Gabriel Magalhães, Marquinhos, and Bruno Guimarães.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-gray-100 text-gray-500">
+                Group Stage
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/qa.png"
+                 alt="Qatar"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Qatar</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">QA</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Group B participant</div>
+            <p class="text-[11px] text-gray-500 leading-snug">2022 host nation returning to the World Cup after qualifying on sporting merit. In Group B with Canada, Bosnia and Herzegovina, and Switzerland.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-gray-100 text-gray-500">
+                Group B
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Host Cities &amp; Venues</h2>
+    </div>
+    <div class="divide-y divide-gray-50">
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Mexico City</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Mexico</span>
+            <span class="text-[11px] text-gray-400">Central Mexico</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Opening match host city</div>
+          <p class="text-[12px] text-gray-500 leading-snug">Home of Estadio Azteca, which becomes the first stadium to host three FIFA World Cups (1970, 1986, 2026). Hosts the tournament&#39;s opening match on June 11.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Guadalajara</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Mexico</span>
+            <span class="text-[11px] text-gray-400">Jalisco</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Mexican host city</div>
+          <p class="text-[12px] text-gray-500 leading-snug">Home of Estadio Akron, hosting Group A matches including Korea Republic vs. Czechia and Mexico vs. Korea Republic.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Monterrey</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Mexico</span>
+            <span class="text-[11px] text-gray-400">Nuevo León</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Mexican host city</div>
+          <p class="text-[12px] text-gray-500 leading-snug">Home of Estadio BBVA, hosting group stage and Round of 16 matches.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">East Rutherford, New Jersey</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">United States</span>
+            <span class="text-[11px] text-gray-400">Northeast USA</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">World Cup Final host city</div>
+          <p class="text-[12px] text-gray-500 leading-snug">New York New Jersey Stadium (MetLife Stadium) hosts the World Cup Final on July 19, 2026. Home of the NFL&#39;s New York Giants and Jets.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Inglewood, California</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">United States</span>
+            <span class="text-[11px] text-gray-400">West Coast USA</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">USA opening match host city</div>
+          <p class="text-[12px] text-gray-500 leading-snug">SoFi Stadium hosts the USA&#39;s opening match against Paraguay on June 12 and the group-stage finale against Türkiye on June 25.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Atlanta, Georgia</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">United States</span>
+            <span class="text-[11px] text-gray-400">Southeast USA</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Host city</div>
+          <p class="text-[12px] text-gray-500 leading-snug">Mercedes-Benz Stadium hosts multiple group stage matches including Czechia vs. South Africa and Spain&#39;s opening match, as well as a semifinal on July 15.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Arlington, Texas</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">United States</span>
+            <span class="text-[11px] text-gray-400">South-Central USA</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Host city</div>
+          <p class="text-[12px] text-gray-500 leading-snug">AT&amp;T Stadium (Dallas) hosts the most matches of any venue — 9 total — including a semifinal on July 14. Home of the Dallas Cowboys.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Toronto</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Canada</span>
+            <span class="text-[11px] text-gray-400">Ontario</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Canadian host city</div>
+          <p class="text-[12px] text-gray-500 leading-snug">BMO Field hosts Canada&#39;s opening match against Bosnia and Herzegovina on June 12, marking Canada&#39;s home World Cup debut.</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Where to Watch &amp; Get Tickets</h2>
+    </div>
+    <div class="p-5">
+      <div class="grid sm:grid-cols-2 gap-3">
+        
+        
+        <a href="https://www.fifa.com" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.fifa.com&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">FIFA Official Website</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Official</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Official tournament information, ticketing, squad lists, and match schedules from the governing body.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.foxsports.com/stories/soccer/2026-fifa-world-cup-how-to-watch-usmnt-schedule-48-teams" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.foxsports.com/stories/soccer/2026-fifa-world-cup-how-to-watch-usmnt-schedule-48-teams&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">FOX Sports – Full Schedule &amp; How to Watch</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Broadcast</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Complete 2026 World Cup schedule, USA fixtures, broadcast information, and team guides. All 104 matches air on FOX and FS1.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://sports.yahoo.com/soccer/article/2026-world-cup-schedule-qualified-teams-groups-match-dates-fixtures-how-to-watch-050724214.html" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://sports.yahoo.com/soccer/article/2026-world-cup-schedule-qualified-teams-groups-match-dates-fixtures-how-to-watch-050724214.html&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">Yahoo Sports – Schedule &amp; Qualified Teams</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Schedule</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Full group stage schedules, fixtures, qualified teams, and viewing information.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.skysports.com/football/news/11095/13543070/world-cup-2026-squad-lists-england-scotland-brazil-usa-spain-france-germany-netherlands-argentina-portugal-and-more" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.skysports.com/football/news/11095/13543070/world-cup-2026-squad-lists-england-scotland-brazil-usa-spain-france-germany-netherlands-argentina-portugal-and-more&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">Sky Sports – World Cup 2026 Squad Lists</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Teams</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Comprehensive squad lists for all major nations including England, Brazil, Argentina, Spain, France, and more.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.fifa.com/tickets" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.fifa.com/tickets&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">FIFA Ticket Marketplace</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Tickets</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Official FIFA ticket sales and resale/exchange marketplace for all 104 World Cup matches.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.tubi.tv" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.tubi.tv&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">Tubi – Free Streaming</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Broadcast</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Stream the opening match (Mexico vs. South Africa, June 11) and the USA opener (vs. Paraguay, June 12) for free on Tubi.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.cosm.com" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.cosm.com&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">Cosm – Shared Reality Venues</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Experience</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Watch 40 World Cup matches including all three USMNT group games and the Final in immersive Shared Reality at Cosm venues in Los Angeles, Dallas, and Atlanta.</p>
+          </div>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Everything You Need to Know</h2>
+    </div>
+    <div class="px-6 py-5 space-y-3.5">
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">The 2026 FIFA World Cup is the largest in the tournament&#39;s history, featuring a record 48 teams competing in 104 matches across 16 host cities in the United States, Canada, and Mexico. The expanded format groups teams into 12 groups of four, with the top two from each group plus eight best third-place finishers advancing to a 32-team knockout round. The tournament runs from June 11 through July 19, 2026.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">Mexico City&#39;s iconic Estadio Azteca will make history on June 11 as the venue for the opening match between co-host Mexico and South Africa — becoming the first stadium ever to host three FIFA World Cups, having previously welcomed the 1970 and 1986 tournaments. An opening ceremony featuring artists including Maná, J Balvin, Alejandro Fernández, Belinda, Los Ángeles Azules, Lila Downs, Danny Ocean, and South African artist Tyla will begin 90 minutes before kickoff. The United States and Canada will host their own opening ceremonies in the following days in Los Angeles and Toronto.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">The United States hosts the vast majority of matches — 78 across 11 cities — with AT&amp;T Stadium in Arlington, Texas hosting the most matches of any single venue at nine, capped by a semifinal on July 14. The World Cup Final will be held on July 19 at MetLife Stadium in East Rutherford, New Jersey, rebranded as New York New Jersey Stadium for the event. Canada hosts 13 matches across Toronto and Vancouver, while Mexico&#39;s three cities — Mexico City, Guadalajara, and Monterrey — also share 13 matches.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">All 104 matches will air in English across FOX and FS1, with every game also available via the FOX Sports app and FOX One. A record 40 matches will air in prime time. The opening match and the USA&#39;s opener against Paraguay will stream for free on Tubi. Ticket prices for the final on FIFA&#39;s official marketplace have reached as high as $32,970 for the best available seats, with resellers listing tickets at far higher prices on the FIFA Resale/Exchange Marketplace.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">All 48 nations were required to finalize squad registrations by June 2, 2026. Countries across the globe have begun naming squads, with many featuring their biggest stars: Argentina&#39;s squad includes a constellation of European-based talent, Brazil has named a deep pool including Arsenal&#39;s Gabriel Magalhães and Newcastle&#39;s Bruno Guimarães, and Spain enters the tournament as one of the favorites with Lamine Yamal leading their attack. Defending champions Argentina, Brazil, France, Spain, England, and Germany are all expected to be among the main contenders to lift the trophy in New Jersey on July 19.</p>
+      
+    </div>
+  </div>
+
+  
+  
+  
+
+  <!-- ════════════ TIMELINE ════════════ -->
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Timeline</h2>
+    </div>
+    <div class="px-6 py-5 space-y-5">
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">December 5, 2025</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Official Draw Held</div>
+        <p class="text-[12px] text-gray-500 leading-snug">The FIFA World Cup 2026 draw took place at the Kennedy Center in Washington, D.C., revealing all 12 group stage matchups.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-medium"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">May 8, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Opening Ceremony Lineup Announced</div>
+        <p class="text-[12px] text-gray-500 leading-snug">FIFA announced that Maná, Alejandro Fernández, J Balvin, Los Ángeles Azules, Belinda, Lila Downs, Danny Ocean, and South African artist Tyla will perform at the opening ceremony.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-medium"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">June 2, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Squad Registration Deadline</div>
+        <p class="text-[12px] text-gray-500 leading-snug">All 48 national teams required to finalize and register squads of 23–26 players, including three goalkeepers.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">June 11, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Tournament Opens at Estadio Azteca</div>
+        <p class="text-[12px] text-gray-500 leading-snug">Mexico faces South Africa at 3 p.m. ET in the opening match. The ceremony begins 90 minutes before kickoff, with gates opening four hours prior.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">June 12, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">USA and Canada Open Their Campaigns</div>
+        <p class="text-[12px] text-gray-500 leading-snug">The United States plays Paraguay at SoFi Stadium (9 p.m. ET), while Canada faces Bosnia and Herzegovina at BMO Field in Toronto.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">July 14, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Semifinals</div>
+        <p class="text-[12px] text-gray-500 leading-snug">One semifinal is held at AT&amp;T Stadium in Arlington, Texas, with the other at Mercedes-Benz Stadium in Atlanta.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">July 19, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">World Cup Final</div>
+        <p class="text-[12px] text-gray-500 leading-snug">The tournament concludes with the final at New York New Jersey Stadium (MetLife Stadium) in East Rutherford, New Jersey at 3 p.m. ET.</p>
+      </div>
+      
+    </div>
+  </div>
+  
+
+  <!-- ════════════ SOURCES ════════════ -->
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-3.5 border-b border-gray-100">
+      <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Sources</p>
+    </div>
+    <div class="px-6 py-4 flex flex-wrap gap-4">
+      
+      <a href="https://sports.yahoo.com/soccer/article/2026-world-cup-schedule-qualified-teams-groups-match-dates-fixtures-how-to-watch-050724214.html" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=sports.yahoo.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">sports.yahoo.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-09</span>
+      </a>
+      
+      <a href="https://www.foxsports.com/stories/soccer/2026-fifa-world-cup-how-to-watch-usmnt-schedule-48-teams" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=foxsports.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">foxsports.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-13</span>
+      </a>
+      
+      <a href="https://www.billboard.com/music/latin/mana-j-balvin-and-more-to-open-fifa-world-cup-2026-mexico-1236243397/" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=billboard.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">billboard.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-09</span>
+      </a>
+      
+      <a href="https://www.skysports.com/football/news/11095/13543070/world-cup-2026-squad-lists-england-scotland-brazil-usa-spain-france-germany-netherlands-argentina-portugal-and-more" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=skysports.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">skysports.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-13</span>
+      </a>
+      
+      <a href="https://www.foxsports.com/stories/soccer/spain-world-cup-2026-schedule-locations-dates-times" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=foxsports.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">foxsports.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-14</span>
+      </a>
+      
+      <a href="https://www.foxsports.com/stories/soccer/fox-sports-cosm-team-up-bring-40-games-fifa-world-cup-2026-cosm-venues" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=foxsports.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">foxsports.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-08</span>
+      </a>
+      
+      <a href="https://nypost.com/2026/05/11/sports/dallas-set-to-host-9-world-cup-matches-at-the-home-of-the-cowboys/" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=nypost.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">nypost.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-11</span>
+      </a>
+      
+      <a href="https://www.nbcnewyork.com/world-cup/fifa-triples-price-best-available-tickets-final-2026/6499661/" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=nbcnewyork.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">nbcnewyork.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-08</span>
+      </a>
+      
+      <a href="https://www.si.com/soccer/qatar-2026-world-cup-preview" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=si.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">si.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-14</span>
+      </a>
+      
+    </div>
+  </div>
+  
+
+</main>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="border-t border-gray-200 mt-10 py-5 bg-white">
+  <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-gray-400">
+    <span class="tabular-nums">Generated 2026-05-14 23:54:55 UTC</span>
+    <span class="flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full inline-block" style="background:var(--primary)"></span>
+      AI-generated · verify facts with linked sources
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

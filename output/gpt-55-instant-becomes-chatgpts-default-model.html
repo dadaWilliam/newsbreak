@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" data-event-type="tech_product">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPT-5.5 Instant Becomes ChatGPT&#39;s Default Model</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #10A37F;
+      --accent:  #EC4899;
+      --text-on-primary: white;
+      --primary-10: color-mix(in srgb, var(--primary) 10%, white);
+      --primary-20: color-mix(in srgb, var(--primary) 20%, white);
+    }
+
+    * { font-family: 'Inter', system-ui, sans-serif; }
+
+    @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.25} }
+    .urgency-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+    /* Timeline connector */
+    .tl-item { position: relative; padding-left: 2rem; }
+    .tl-item:not(:last-child)::before {
+      content: ''; position: absolute; left: 9px; top: 22px;
+      bottom: -1.5rem; width: 2px;
+      background: linear-gradient(to bottom, var(--primary) 0%, transparent 100%);
+      opacity: .3;
+    }
+
+    /* Entity panel scroll */
+    .entity-scroll {
+      max-height: 340px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+    }
+    .entity-scroll::-webkit-scrollbar { width: 4px; }
+    .entity-scroll::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; opacity: .4; }
+
+    /* Card lift */
+    .lift { transition: transform .18s ease, box-shadow .18s ease; }
+    .lift:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.10); }
+
+    /* Verdicts */
+    .v-better   { color: #16a34a; }
+    .v-worse    { color: #dc2626; }
+    .v-similar  { color: #6b7280; }
+    .v-diff     { color: #2563eb; }
+
+    /* Status pills */
+    .s-upcoming  { background:#eff6ff; color:#1d4ed8; }
+    .s-live      { background:#f0fdf4; color:#15803d; }
+    .s-completed { background:#f9fafb; color:#6b7280; }
+    .s-cancelled { background:#fef2f2; color:#dc2626; }
+
+    /* Significance dots */
+    .sig-high   { background: var(--primary); }
+    .sig-medium { background: var(--accent); opacity:.7; }
+    .sig-low    { background: #d1d5db; }
+
+    /* Accent border top on cards */
+    .card-accent { border-top: 2px solid var(--primary); }
+
+    /* Hero image */
+    .hero-img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top; }
+
+    /* Fact strip */
+    .fact-strip { border-bottom: 1px solid #e5e7eb; background: #fff; }
+    .fact-strip-scroll { display:flex; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; }
+    .fact-strip-scroll::-webkit-scrollbar { display:none; }
+    .fact-cell { flex:1 0 160px; max-width:220px; }
+
+    /* Logo image in entity */
+    .entity-logo {
+      width:32px; height:32px; border-radius:6px;
+      object-fit:contain; background:#f9fafb;
+      border:1px solid #e5e7eb; flex-shrink:0;
+    }
+
+    /* Source favicon */
+    .src-fav { width:16px; height:16px; border-radius:3px; flex-shrink:0; }
+
+    /* Participant card image */
+    .pcart-img { width:100%;height:140px;object-fit:cover;background:#f3f4f6; }
+  </style>
+</head>
+<body class="bg-[#f7f8fa] text-gray-900" style="font-family:'Inter',sans-serif;">
+
+<!-- ═══════════════════════════════════════ HEADER ═══════════════════════════ -->
+
+
+<header class="relative overflow-hidden" style="background:var(--primary);">
+  
+  <img src="https://almcorp.com/wp-content/uploads/2026/05/OpenAI-GPT-5.5-Instant-What-the-New-Default-ChatGPT-Model-Changes-for-Accuracy-Speed-Memory-and-API-Users.webp" alt="" class="hero-img" style="opacity:.12;" onerror="this.style.display='none'">
+  
+  <div class="absolute inset-0" style="background:linear-gradient(125deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 70%, var(--accent)) 100%);opacity:.97"></div>
+  <div class="relative max-w-5xl mx-auto px-6 py-12">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full bg-white/10 text-white border border-white/15">AI / Tech</span>
+      
+      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-white">LAUNCHED</span>
+      
+      <span class="ml-auto text-xs text-white/40 font-mono tabular-nums">2026-05-14</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight mb-3">GPT-5.5 Instant Becomes ChatGPT&#39;s Default Model</h1>
+    <p class="text-lg text-white/70 max-w-2xl leading-relaxed">OpenAI rolls out its faster, next-generation model as the standard ChatGPT experience in May 2026</p>
+  </div>
+</header>
+
+
+
+<!-- ══════════════════════════ KEY FACTS STRIP ════════════════════════════ -->
+<div class="fact-strip sticky top-0 z-20 shadow-sm">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="fact-strip-scroll divide-x divide-gray-100">
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">New Default Model</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">GPT-5.5 Instant</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Rollout Month</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">May 2026</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Platform</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">ChatGPT (all users)</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Cyber Benchmark</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Exceeded all AISI trend lines</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Developer Sentiment</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Flipped coding lead from Claude (per community)</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Competing Class</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Roughly matched by upcoming Google Gemini release</div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ MAIN CONTENT ══════════════════════════════ -->
+<main class="max-w-5xl mx-auto px-6 py-8 space-y-6">
+
+  <!-- Summary + Entities row -->
+  <div class="grid lg:grid-cols-3 gap-5">
+
+    <!-- Summary -->
+    <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm card-accent">
+      <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Overview</p>
+      <p class="text-gray-700 leading-relaxed text-[15px]">OpenAI deployed GPT-5.5 Instant as the default model powering ChatGPT in May 2026, marking a significant upgrade in speed and capability for millions of users. The model has drawn attention from the developer community, with observers noting it has flipped the coding capability lead previously held by Anthropic&#39;s Claude. GPT-5.5 has also been independently assessed by the UK&#39;s AI Security Institute as having substantially exceeded prior benchmarks for autonomous cybersecurity task completion.</p>
+    </div>
+
+    <!-- Key Players — scrollable when tall -->
+    <div class="bg-white rounded-2xl shadow-sm card-accent flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-100 shrink-0 flex items-center justify-between">
+        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Key Players</p>
+        
+        <span class="text-[10px] text-gray-400">scroll ↓</span>
+        
+      </div>
+      <div class="entity-scroll divide-y divide-gray-50">
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/openai.com"
+               alt="OpenAI"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=openai.com&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">OpenAI</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Developer and deployer of GPT-5.5 Instant</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Creator of ChatGPT and the GPT model series</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--accent);opacity:.7">
+            G
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">GPT-5.5 Instant</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">New default ChatGPT model</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Faster inference, improved coding, and surpassing autonomous cyber benchmarks</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/chatgpt.com"
+               alt="ChatGPT"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=chatgpt.com&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">ChatGPT</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Consumer AI platform powered by GPT-5.5 Instant</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">World&#39;s most widely used AI chatbot</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/gov.uk"
+               alt="UK AI Security Institute (AISI)"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=gov.uk&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">UK AI Security Institute (AISI)</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Independent evaluator of frontier AI models</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Conducts pre-deployment safety and capability evaluations for the British government</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/anthropic.com"
+               alt="Anthropic"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=anthropic.com&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Anthropic</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Competitor; maker of Claude Mythos and Claude coding models</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Previously held developer coding lead before GPT-5.5 launch</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/google.com"
+               alt="Google"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=google.com&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Google</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Competitor preparing Gemini model in same capability class</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Announced new Gemini model at Google I/O 2026, reportedly in GPT-5.5&#39;s class</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--primary);opacity:.8">
+            S
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Sam Altman</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">CEO of OpenAI</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Has described ChatGPT as a &#39;life advisor&#39; for Gen Z and millennials</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ DYNAMIC SECTIONS ════════════ -->
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">What Is GPT-5.5 Instant and Why Does It Matter?</h2>
+    </div>
+    <div class="px-6 py-5 space-y-3.5">
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">OpenAI deployed GPT-5.5 Instant as the default model in ChatGPT during May 2026, replacing the previous default for users across all subscription tiers. The &#39;Instant&#39; designation signals a focus on lower latency and faster response generation, making everyday interactions feel more fluid while also delivering substantive capability improvements over prior models.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">The model has quickly reshaped competitive dynamics in the AI industry. Developer Kun Chen, a former senior engineer at Meta, Microsoft, and Atlassian, publicly stated that &#39;Anthropic&#39;s only lead was on coding, and gpt 5.5 has flipped that already&#39; — a sentiment that resonated widely in developer communities and contributed to discussion about a potential migration of users away from Claude.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">Beyond coding, GPT-5.5 has drawn significant attention from security researchers. The UK&#39;s AI Security Institute (AISI), which provides pre-deployment evaluations for the British government, found that GPT-5.5 — alongside Anthropic&#39;s Claude Mythos Preview — has substantially exceeded every trend line the institute had been tracking for autonomous cybersecurity task completion. The frontier models&#39; 80% reliability cyber time horizon had been doubling every five months; GPT-5.5 blew past even that accelerated pace.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">Google is reportedly preparing a new Gemini model to launch at Google I/O, described by sources as landing &#39;roughly in the class of OpenAI&#39;s recent GPT-5.5&#39; — well short of Anthropic&#39;s Mythos but a clear signal that the GPT-5.5 capability tier is now the competitive baseline all major labs are racing to match.</p>
+      
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">GPT-5.5 Instant vs. Previous ChatGPT Default</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-[13px]">
+        <thead>
+          <tr class="border-b border-gray-100">
+            <th class="text-left px-6 py-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider w-[34%]">Dimension</th>
+            <th class="text-left px-6 py-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider w-[33%]">
+              <div class="flex items-center gap-1.5">
+                
+                Previous Default (GPT-5)
+              </div>
+            </th>
+            <th class="text-left px-6 py-3 text-[10px] font-bold uppercase tracking-wider w-[33%]" style="color:var(--primary)">
+              <div class="flex items-center gap-1.5">
+                GPT-5.5 Instant
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          
+          <tr class="hover:bg-gray-50/40 transition-colors">
+            <td class="px-6 py-3.5 font-medium text-gray-700">Response Speed / Latency</td>
+            <td class="px-6 py-3.5 text-gray-400">Standard inference speed</td>
+            <td class="px-6 py-3.5 font-semibold v-better">
+              Faster &#39;Instant&#39; inference optimized for lower latency
+              <span class="ml-1 text-[11px] opacity-60">
+                ↑
+              </span>
+            </td>
+          </tr>
+          
+          <tr class="hover:bg-gray-50/40 transition-colors">
+            <td class="px-6 py-3.5 font-medium text-gray-700">Coding Capability</td>
+            <td class="px-6 py-3.5 text-gray-400">Competitive but behind Claude on coding benchmarks</td>
+            <td class="px-6 py-3.5 font-semibold v-better">
+              Reported to have flipped coding lead over Anthropic&#39;s Claude
+              <span class="ml-1 text-[11px] opacity-60">
+                ↑
+              </span>
+            </td>
+          </tr>
+          
+          <tr class="hover:bg-gray-50/40 transition-colors">
+            <td class="px-6 py-3.5 font-medium text-gray-700">Autonomous Cyber Task Performance</td>
+            <td class="px-6 py-3.5 text-gray-400">Tracked within AISI doubling-trend benchmarks</td>
+            <td class="px-6 py-3.5 font-semibold v-better">
+              Substantially exceeded all AISI-tracked trend lines
+              <span class="ml-1 text-[11px] opacity-60">
+                ↑
+              </span>
+            </td>
+          </tr>
+          
+          <tr class="hover:bg-gray-50/40 transition-colors">
+            <td class="px-6 py-3.5 font-medium text-gray-700">Competitive Position</td>
+            <td class="px-6 py-3.5 text-gray-400">Peer to Claude; Google Gemini closing gap</td>
+            <td class="px-6 py-3.5 font-semibold v-better">
+              New baseline tier; Google&#39;s next Gemini targets this class
+              <span class="ml-1 text-[11px] opacity-60">
+                ↑
+              </span>
+            </td>
+          </tr>
+          
+          <tr class="hover:bg-gray-50/40 transition-colors">
+            <td class="px-6 py-3.5 font-medium text-gray-700">Default Availability</td>
+            <td class="px-6 py-3.5 text-gray-400">Default for ChatGPT users</td>
+            <td class="px-6 py-3.5 font-semibold v-similar">
+              New default for all ChatGPT users as of May 2026
+              <span class="ml-1 text-[11px] opacity-60">
+                ≈
+              </span>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Key Metrics Around GPT-5.5 Instant&#39;s Launch</h2>
+    </div>
+    <div class="p-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        
+        <div class="rounded-xl p-4 border border-gray-100" style="background:color-mix(in srgb, var(--primary) 4%, white)">
+          <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-2">AISI Cyber Capability Doubling Rate (pre-GPT-5.5)</div>
+          <div class="text-2xl font-black leading-none text-gray-900">
+            ~5 months<span class="text-sm font-normal text-gray-400 ml-1">per doubling</span>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-2 leading-snug">The UK AI Security Institute had estimated frontier models&#39; 80% reliability cyber time horizon was doubling roughly every five months before GPT-5.5 exceeded that pace entirely.</p>
+        </div>
+        
+        <div class="rounded-xl p-4 border border-gray-100" style="background:color-mix(in srgb, var(--primary) 4%, white)">
+          <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-2">Prior AISI Doubling Rate (Nov 2025)</div>
+          <div class="text-2xl font-black leading-none text-gray-900">
+            ~8 months<span class="text-sm font-normal text-gray-400 ml-1">per doubling</span>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-2 leading-snug">As of November 2025, the doubling rate was approximately eight months. Acceleration to five months, and now beyond, reflects rapid frontier capability growth.</p>
+        </div>
+        
+        <div class="rounded-xl p-4 border border-gray-100" style="background:color-mix(in srgb, var(--primary) 4%, white)">
+          <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-2">Developer Token Usage (peak tokenmaxxer)</div>
+          <div class="text-2xl font-black leading-none text-gray-900">
+            50 billion<span class="text-sm font-normal text-gray-400 ml-1">tokens / year</span>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-2 leading-snug">Developer Sigrid Jin, who advocates &#39;tokenmaxxing&#39;, reported using 50 billion tokens in a single year — illustrating the scale of frontier model usage by power users.</p>
+        </div>
+        
+        <div class="rounded-xl p-4 border border-gray-100" style="background:color-mix(in srgb, var(--primary) 4%, white)">
+          <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-2">ChatGPT Pro Subscription Price</div>
+          <div class="text-2xl font-black leading-none text-gray-900">
+            $200<span class="text-sm font-normal text-gray-400 ml-1">/ month</span>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-2 leading-snug">OpenAI&#39;s top-tier ChatGPT Pro plan, which Sam Altman previously said was losing money due to higher-than-expected usage demands.</p>
+        </div>
+        
+        <div class="rounded-xl p-4 border border-gray-100" style="background:color-mix(in srgb, var(--primary) 4%, white)">
+          <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-2">Google I/O Gemini Target Class</div>
+          <div class="text-2xl font-black leading-none text-gray-900">
+            ~GPT-5.5<span class="text-sm font-normal text-gray-400 ml-1">capability tier</span>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-2 leading-snug">Sources described Google&#39;s upcoming Gemini model as landing &#39;roughly in the class of OpenAI&#39;s recent GPT-5.5&#39; — confirming GPT-5.5 Instant is now the competitive baseline.</p>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Further Reading &amp; Official Resources</h2>
+    </div>
+    <div class="p-5">
+      <div class="grid sm:grid-cols-2 gap-3">
+        
+        
+        <a href="https://openai.com" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://openai.com&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">OpenAI Official Website</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Official</div>
+            <p class="text-[11px] text-gray-400 leading-snug">OpenAI&#39;s homepage with product announcements, model documentation, and API access for GPT-5.5 Instant.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://chatgpt.com" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://chatgpt.com&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">ChatGPT</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Product</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Interact directly with GPT-5.5 Instant, now the default model powering ChatGPT for all users.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://cyberscoop.com/ai-autonomous-cyber-capability-benchmarks-broken-gpt5-claude-mythos/" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://cyberscoop.com/ai-autonomous-cyber-capability-benchmarks-broken-gpt5-claude-mythos/&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">AISI Autonomous Cyber Capability Report (CyberScoop)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Research</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Coverage of the UK AI Security Institute and Palo Alto Networks findings showing GPT-5.5 and Claude Mythos exceeded all tracked cyber capability benchmarks.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://venturebeat.com/technology/anthropic-reinstates-openclaw-and-third-party-agent-usage-on-claude-subscriptions-with-a-catch" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://venturebeat.com/technology/anthropic-reinstates-openclaw-and-third-party-agent-usage-on-claude-subscriptions-with-a-catch&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">Anthropic Reinstates OpenClaw — and GPT-5.5 Coding Lead Context (VentureBeat)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Analysis</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Analysis of shifting developer loyalty following GPT-5.5&#39;s reported flip of Anthropic&#39;s coding advantage, plus Anthropic&#39;s subscription policy changes.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://sources.news/p/google-about-to-release-new-gemini" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://sources.news/p/google-about-to-release-new-gemini&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">Google&#39;s Next Gemini Model Targets GPT-5.5 Class (Sources by Alex Heath)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">News</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Report on Google&#39;s upcoming Gemini release at I/O 2026, described as landing roughly in the same capability class as GPT-5.5 Instant.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.nature.com/articles/d41586-026-01369-z" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.nature.com/articles/d41586-026-01369-z&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">AI Cost Pressures on Researchers (Nature)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Analysis</div>
+            <p class="text-[11px] text-gray-400 leading-snug">In-depth look at how rising AI subscription costs and usage limits are affecting researchers, with context on OpenAI&#39;s pricing economics.</p>
+          </div>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+
+  <!-- ════════════ TIMELINE ════════════ -->
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Timeline</h2>
+    </div>
+    <div class="px-6 py-5 space-y-5">
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-low"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">Late 2024</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">AISI begins tracking frontier AI cyber capability doubling</div>
+        <p class="text-[12px] text-gray-500 leading-snug">The UK AI Security Institute estimated frontier models&#39; cyber task horizon was doubling approximately every eight months.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-medium"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">November 2025</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Doubling rate accelerates to ~5 months</div>
+        <p class="text-[12px] text-gray-500 leading-snug">AISI revised its estimate, finding that the 80% reliability cyber time horizon was doubling roughly every five months — roughly half the prior rate.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-medium"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">April 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">GPT-5.5 benchmarks published</div>
+        <p class="text-[12px] text-gray-500 leading-snug">Benchmark data for GPT-5.5 began circulating, with Neowin and others reporting on its performance metrics ahead of the full rollout.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">May 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">GPT-5.5 Instant becomes ChatGPT default</div>
+        <p class="text-[12px] text-gray-500 leading-snug">OpenAI rolled out GPT-5.5 Instant as the default model in ChatGPT, replacing the previous default for all users.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">May 13, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">AISI and Palo Alto Networks publish autonomous cyber findings</div>
+        <p class="text-[12px] text-gray-500 leading-snug">Separate studies confirmed GPT-5.5 and Claude Mythos Preview both substantially exceeded all previously tracked trend lines for autonomous cybersecurity task completion.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-medium"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">May 13, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Developer community notes shift away from Claude</div>
+        <p class="text-[12px] text-gray-500 leading-snug">Prominent developer Kun Chen posted that GPT-5.5 had &#39;flipped&#39; Anthropic&#39;s coding lead, signaling potential migration of elite developer talent to OpenAI.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-medium"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">May 14, 2026</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Google prepares Gemini model in GPT-5.5&#39;s class</div>
+        <p class="text-[12px] text-gray-500 leading-snug">Sources reported Google plans to announce a new Gemini model at Google I/O, described as landing &#39;roughly in the class of OpenAI&#39;s recent GPT-5.5.&#39;</p>
+      </div>
+      
+    </div>
+  </div>
+  
+
+  <!-- ════════════ SOURCES ════════════ -->
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-3.5 border-b border-gray-100">
+      <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Sources</p>
+    </div>
+    <div class="px-6 py-4 flex flex-wrap gap-4">
+      
+      <a href="https://cyberscoop.com/ai-autonomous-cyber-capability-benchmarks-broken-gpt5-claude-mythos/" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=cyberscoop.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">cyberscoop.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-13</span>
+      </a>
+      
+      <a href="https://venturebeat.com/technology/anthropic-reinstates-openclaw-and-third-party-agent-usage-on-claude-subscriptions-with-a-catch" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">venturebeat.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-13</span>
+      </a>
+      
+      <a href="https://sources.news/p/google-about-to-release-new-gemini" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=sources.news&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">sources.news</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-14</span>
+      </a>
+      
+      <a href="https://www.nature.com/articles/d41586-026-01369-z" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=nature.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">nature.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-12</span>
+      </a>
+      
+      <a href="https://www.axios.com/2026/05/13/tokenmaxxer-ai-claude-code-codex" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=axios.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">axios.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-13</span>
+      </a>
+      
+    </div>
+  </div>
+  
+
+</main>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="border-t border-gray-200 mt-10 py-5 bg-white">
+  <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-gray-400">
+    <span class="tabular-nums">Generated 2026-05-14 23:48:37 UTC</span>
+    <span class="flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full inline-block" style="background:var(--primary)"></span>
+      AI-generated · verify facts with linked sources
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en" data-event-type="cultural">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eurovision 2026 Vienna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #00A8E0;
+      --accent:  #FF6B00;
+      --text-on-primary: white;
+      --primary-10: color-mix(in srgb, var(--primary) 10%, white);
+      --primary-20: color-mix(in srgb, var(--primary) 20%, white);
+    }
+
+    * { font-family: 'Inter', system-ui, sans-serif; }
+
+    @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.25} }
+    .urgency-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+    /* Timeline connector */
+    .tl-item { position: relative; padding-left: 2rem; }
+    .tl-item:not(:last-child)::before {
+      content: ''; position: absolute; left: 9px; top: 22px;
+      bottom: -1.5rem; width: 2px;
+      background: linear-gradient(to bottom, var(--primary) 0%, transparent 100%);
+      opacity: .3;
+    }
+
+    /* Entity panel scroll */
+    .entity-scroll {
+      max-height: 340px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+    }
+    .entity-scroll::-webkit-scrollbar { width: 4px; }
+    .entity-scroll::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; opacity: .4; }
+
+    /* Card lift */
+    .lift { transition: transform .18s ease, box-shadow .18s ease; }
+    .lift:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.10); }
+
+    /* Verdicts */
+    .v-better   { color: #16a34a; }
+    .v-worse    { color: #dc2626; }
+    .v-similar  { color: #6b7280; }
+    .v-diff     { color: #2563eb; }
+
+    /* Status pills */
+    .s-upcoming  { background:#eff6ff; color:#1d4ed8; }
+    .s-live      { background:#f0fdf4; color:#15803d; }
+    .s-completed { background:#f9fafb; color:#6b7280; }
+    .s-cancelled { background:#fef2f2; color:#dc2626; }
+
+    /* Significance dots */
+    .sig-high   { background: var(--primary); }
+    .sig-medium { background: var(--accent); opacity:.7; }
+    .sig-low    { background: #d1d5db; }
+
+    /* Accent border top on cards */
+    .card-accent { border-top: 2px solid var(--primary); }
+
+    /* Hero image */
+    .hero-img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top; }
+
+    /* Fact strip */
+    .fact-strip { border-bottom: 1px solid #e5e7eb; background: #fff; }
+    .fact-strip-scroll { display:flex; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; }
+    .fact-strip-scroll::-webkit-scrollbar { display:none; }
+    .fact-cell { flex:1 0 160px; max-width:220px; }
+
+    /* Logo image in entity */
+    .entity-logo {
+      width:32px; height:32px; border-radius:6px;
+      object-fit:contain; background:#f9fafb;
+      border:1px solid #e5e7eb; flex-shrink:0;
+    }
+
+    /* Source favicon */
+    .src-fav { width:16px; height:16px; border-radius:3px; flex-shrink:0; }
+
+    /* Participant card image */
+    .pcart-img { width:100%;height:140px;object-fit:cover;background:#f3f4f6; }
+  </style>
+</head>
+<body class="bg-[#f7f8fa] text-gray-900" style="font-family:'Inter',sans-serif;">
+
+<!-- ═══════════════════════════════════════ HEADER ═══════════════════════════ -->
+
+
+<header class="relative overflow-hidden" style="background:var(--primary);min-height:280px;">
+  
+  <img src="https://pix.eurovisionworld.com/g/y/eurovision-2026-vienna.jpg" alt="" class="hero-img object-center" onerror="this.style.display='none'">
+  <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.1) 100%)"></div>
+  
+  <div class="relative max-w-5xl mx-auto px-6 pb-12 pt-8 flex flex-col justify-end min-h-[280px]">
+    <div class="flex flex-wrap items-center gap-2 mb-5">
+      <span class="text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">Cultural</span>
+      
+      <span class="flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-white/30 text-white backdrop-blur-sm">
+        <span class="urgency-dot w-1.5 h-1.5 rounded-full bg-white inline-block"></span>HAPPENING NOW
+      </span>
+      
+      <span class="ml-auto text-xs text-white/50 tabular-nums">2026-05-14</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight mb-2 drop-shadow-lg">Eurovision 2026 Vienna</h1>
+    <p class="text-lg text-white/80 font-medium max-w-2xl drop-shadow">The 70th Eurovision Song Contest — Live from Wiener Stadthalle</p>
+  </div>
+</header>
+
+
+
+<!-- ══════════════════════════ KEY FACTS STRIP ════════════════════════════ -->
+<div class="fact-strip sticky top-0 z-20 shadow-sm">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="fact-strip-scroll divide-x divide-gray-100">
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Host City</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Vienna, Austria</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Venue</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Wiener Stadthalle</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Edition</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">70th Eurovision Song Contest</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Grand Final</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Saturday, May 16, 2026</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Participating Countries</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">35 (lowest since 2003)</div>
+      </div>
+      
+      <div class="fact-cell px-4 py-3 text-center">
+        <div class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1 truncate">Boycotting Countries</div>
+        <div class="text-[13px] font-bold text-gray-900 leading-snug" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">5 (Ireland, Netherlands, Spain, Slovenia, Iceland)</div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ MAIN CONTENT ══════════════════════════════ -->
+<main class="max-w-5xl mx-auto px-6 py-8 space-y-6">
+
+  <!-- Summary + Entities row -->
+  <div class="grid lg:grid-cols-3 gap-5">
+
+    <!-- Summary -->
+    <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm card-accent">
+      <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Overview</p>
+      <p class="text-gray-700 leading-relaxed text-[15px]">Eurovision 2026 is underway at the Wiener Stadthalle in Vienna, Austria, marking the country&#39;s third time hosting the contest. Both semifinals have now concluded, with 26 countries confirmed for Saturday&#39;s Grand Final on May 16. The 70th edition is overshadowed by an unprecedented five-country boycott over Israel&#39;s participation, yet still draws enormous global interest with 166 million viewers recorded last year.</p>
+    </div>
+
+    <!-- Key Players — scrollable when tall -->
+    <div class="bg-white rounded-2xl shadow-sm card-accent flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-100 shrink-0 flex items-center justify-between">
+        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Key Players</p>
+        
+        <span class="text-[10px] text-gray-400">scroll ↓</span>
+        
+      </div>
+      <div class="entity-scroll divide-y divide-gray-50">
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <img src="https://logo.clearbit.com/ebu.ch"
+               alt="European Broadcasting Union (EBU)"
+               class="entity-logo mt-0.5"
+               onerror="this.src='https://www.google.com/s2/favicons?domain=ebu.ch&sz=64';this.onerror=null;">
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">European Broadcasting Union (EBU)</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Contest Organizer</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Organizes the annual Eurovision Song Contest; announced Eurovision Asia expansion into Bangkok</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--accent);opacity:.7">
+            W
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Wiener Stadthalle</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Host Venue</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Main arena in Vienna hosting all three live shows of Eurovision 2026</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--primary);opacity:.8">
+            M
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Martin Green</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Eurovision Contest Director</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Promised a spectacular show celebrating Eurovision&#39;s unique ability to bring people together; expressed hope Hungary returns</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--primary);opacity:.8">
+            D
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Delta Goodrem</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Australian Entrant</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Performing power ballad &#39;Eclipse&#39;; ranked among strong contenders for the Grand Final</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--primary);opacity:.8">
+            N
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Noam Bettan</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Israeli Entrant</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Qualified from Semi-Final 1 performing &#39;Michelle&#39;; received a mix of boos and applause</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--primary);opacity:.8">
+            L
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Look Mum No Computer</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">UK Entrant</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Ramsgate synth act performing &#39;Eins, Zwei, Drei&#39;; considered a rank outsider at 300/1</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--primary);opacity:.8">
+            S
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Søren Torpegaard Lund</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Danish Entrant</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Performing &#39;Før Vi Går Hjem&#39;; ranked among the betting favourites for the Grand Final</div>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
+          <!-- Logo or avatar -->
+          
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold text-white mt-0.5"
+               style="background:var(--accent);opacity:.7">
+            A
+          </div>
+          
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 leading-tight truncate">Austria</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Host Country</div>
+            <div class="text-[11px] text-gray-400 mt-0.5 leading-snug line-clamp-2">Hosting Eurovision for the third time; Austrian entry Cosmó performs &#39;Tanzschein&#39; and auto-qualifies for the Final</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ DYNAMIC SECTIONS ════════════ -->
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100 flex items-baseline gap-3">
+      <h2 class="text-[15px] font-bold text-gray-900">Grand Final Participants</h2>
+      <span class="text-[11px] text-gray-400">25 Country / Artists</span>
+    </div>
+    <div class="p-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/fi.png"
+                 alt="Finland"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Finland — Pete Parkkonen &amp; Linda Lampenius</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">FI</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Liekinheitin&#39;, a dramatic ballad leading the betting odds and considered a strong favourite for the Grand Final.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/gr.png"
+                 alt="Greece"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Greece — Akylas</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">GR</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Greek rapper performing bouncy party anthem &#39;Ferto&#39;; among the top betting contenders at 6/1.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/dk.png"
+                 alt="Denmark"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Denmark — Søren Torpegaard Lund</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">DK</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing sultry &#39;Før Vi Går Hjem&#39; (Before We Go Home); ranked among top contenders at 13/2.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/au.png"
+                 alt="Australia"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Australia — Delta Goodrem</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">AU</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing power ballad &#39;Eclipse&#39; featuring a spectacular key change; listed at 14/1 with bookmakers.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/il.png"
+                 alt="Israel"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Israel — Noam Bettan</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">IL</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Michelle&#39;; delivered a moving performance amid a vocal mix of boos and cheers. Fifth favourite with bookmakers.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/ua.png"
+                 alt="Ukraine"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Ukraine — LELÉKA</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">UA</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Ridnym&#39;; qualified from the second semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/rs.png"
+                 alt="Serbia"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Serbia — Lavina</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">RS</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Goth metal band performing &#39;Kraj Mene&#39;; qualified from the first semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/gb.png"
+                 alt="United Kingdom"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">United Kingdom — Look Mum No Computer</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">GB</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Automatic Qualifier (Big Five)</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Ramsgate synth act performing herky-jerky stomp &#39;Eins, Zwei, Drei&#39;; considered a rank outsider at up to 300/1.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Auto-Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/fr.png"
+                 alt="France"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">France — Monroe</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">FR</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Automatic Qualifier (Big Five)</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Regarde!&#39;; France auto-qualifies as a Big Five country and is listed at 13/1 with bookmakers.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Auto-Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/it.png"
+                 alt="Italy"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Italy</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">IT</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Automatic Qualifier (Big Five)</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Por Sempre Si&#39;; auto-qualifies as a Big Five funding country.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Auto-Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/de.png"
+                 alt="Germany"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Germany — Sarah Engels</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">DE</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Automatic Qualifier (Big Five)</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Fire&#39;; auto-qualifies as a Big Five funding country.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Auto-Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/at.png"
+                 alt="Austria"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Austria — Cosmó</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">AT</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Host Country Auto-Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Tanzschein&#39;; automatically qualifies as the host nation.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Auto-Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/md.png"
+                 alt="Moldova"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Moldova — Satoshi</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">MD</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Moldovan folk-rapper performing &#39;Viva, Moldova!&#39;; returns after skipping recent editions.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/bg.png"
+                 alt="Bulgaria"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Bulgaria — Dara</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">BG</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing catchy &#39;Bangaranga&#39;; returns after skipping recent editions.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/no.png"
+                 alt="Norway"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Norway — Jonas Lovv</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">NO</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Ya Ya Ya&#39;; qualified from the second semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/pl.png"
+                 alt="Poland"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Poland</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">PL</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Pray&#39;; qualified from the first semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/se.png"
+                 alt="Sweden"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Sweden</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">SE</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;My System&#39;; qualified from the first semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/be.png"
+                 alt="Belgium"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Belgium</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">BE</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Dancing on the Ice&#39;; qualified from the first semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/hr.png"
+                 alt="Croatia"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Croatia</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">HR</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Andromeda&#39;; qualified from the first semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/lt.png"
+                 alt="Lithuania"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Lithuania</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">LT</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 1 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Sólo Quiero Más&#39;; qualified from the first semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/cz.png"
+                 alt="Czech Republic"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Czechia — Daniel Žižka</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">CZ</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;CROSSROADS&#39;; qualified from the second semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/ro.png"
+                 alt="Romania"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Romania — Alexandra Căpitănescu</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">RO</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Choke Me&#39;; returns after skipping recent editions.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/al.png"
+                 alt="Albania"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Albania — Alis</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">AL</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Nn&#39;; qualified from the second semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/mt.png"
+                 alt="Malta"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Malta — Aidan</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">MT</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;Bella&#39;; qualified from the second semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="lift border border-gray-100 rounded-xl overflow-hidden bg-white cursor-default">
+          <!-- Image, flag, or gradient bar -->
+          
+          <div class="flex items-center justify-center bg-gray-100" style="height:80px;overflow:hidden;">
+            <img src="https://flagcdn.com/w640/cy.png"
+                 alt="Cyprus"
+                 style="height:100%;width:auto;max-width:100%;display:block;object-fit:contain;"
+                 onerror="this.parentElement.style.background='linear-gradient(90deg,var(--primary),var(--accent))';this.style.display='none'">
+          </div>
+          
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div class="font-bold text-[13px] text-gray-900 leading-snug">Cyprus — Antigoni</div>
+              
+              <span class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium shrink-0 tabular-nums uppercase">CY</span>
+              
+            </div>
+            <div class="text-[11px] font-semibold mb-1.5" style="color:var(--primary)">Semi-Final 2 Qualifier</div>
+            <p class="text-[11px] text-gray-500 leading-snug">Performing &#39;JALLA&#39;; qualified from the second semifinal.</p>
+            
+            <div class="mt-2.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold
+                bg-emerald-50 text-emerald-700
+                ">
+                Qualified
+              </span>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Eurovision 2026 Full Schedule</h2>
+    </div>
+    <div class="divide-y divide-gray-50">
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">2026-05-10</div>
+          
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Opening Ceremony &amp; Turquoise Carpet</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-completed">Completed</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Official Eurovision week launch at the Burgtheater. Artists from all competing nations walked the signature turquoise carpet.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Burgtheater, Vienna
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">2026-05-11</div>
+          
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Jury Shows &amp; Afternoon Family Previews Begin</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-completed">Completed</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">First round of jury shows and family-friendly afternoon preview performances across the week.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Wiener Stadthalle, Vienna
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">2026-05-12</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">20:00 CET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Semi-Final 1</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-completed">Completed</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">17 countries competed; 10 qualified for the Grand Final including Israel, Finland, Greece, Serbia, Sweden, Moldova, Croatia, Belgium, Lithuania and Poland.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Wiener Stadthalle, Vienna
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">2026-05-13</div>
+          
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Jury Shows &amp; Rehearsals</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-completed">Completed</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">Continued jury shows and rehearsal sessions for Semi-Final 2 participants.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Wiener Stadthalle, Vienna
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">2026-05-14</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">20:00 CET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Semi-Final 2</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-completed">Completed</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">18 countries competed; 10 qualified including Denmark, Australia, Bulgaria, Ukraine, Romania, Malta, Albania, Cyprus, Czechia and Norway.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Wiener Stadthalle, Vienna
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">2026-05-15</div>
+          
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Final Jury Show &amp; Grand Final Rehearsal</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">All 26 Grand Final acts rehearse. Jury members cast their votes during the jury show.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Wiener Stadthalle, Vienna
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 px-6 py-4 hover:bg-gray-50/50 transition-colors">
+        <div class="sm:w-28 shrink-0">
+          <div class="text-[13px] font-bold text-gray-800 tabular-nums">2026-05-16</div>
+          <div class="text-[11px] text-gray-400 tabular-nums">20:00 CET</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-semibold text-[13px] text-gray-900">Grand Final</span>
+            
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold s-upcoming">Upcoming</span>
+            
+          </div>
+          <p class="text-[12px] text-gray-500 mt-1 leading-snug">26 countries compete for the Eurovision 2026 title. Finland, Denmark, Greece and Australia are among the leading contenders.</p>
+          <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Wiener Stadthalle, Vienna
+          </p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">How to Watch &amp; Follow Eurovision 2026</h2>
+    </div>
+    <div class="p-5">
+      <div class="grid sm:grid-cols-2 gap-3">
+        
+        
+        <a href="https://eurovision.tv" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://eurovision.tv&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">Eurovision Official Website</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Official</div>
+            <p class="text-[11px] text-gray-400 leading-snug">The official Eurovision Song Contest website with live streams, news, voting info and a new archival app feature covering seven decades of results.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.peacocktv.com" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.peacocktv.com&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">Peacock (USA)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Streaming</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Paid live streaming option for US viewers for all three live Eurovision shows.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.youtube.com/@Eurovision" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.youtube.com/@Eurovision&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">YouTube (USA &amp; Non-Participating Countries)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Streaming</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Free live stream available for US viewers and most non-participating countries.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.bbc.co.uk/iplayer" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.bbc.co.uk/iplayer&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">BBC iPlayer (UK)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Streaming</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Free live stream for UK viewers on BBC One and BBC iPlayer. Graham Norton hosts the Grand Final; Rylan and Angela Scanlon cover the semi-finals.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.france.tv" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.france.tv&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">France.TV (France)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Streaming</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Free live stream for viewers in France.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.rai.it" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.rai.it&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">RAI (Italy)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Streaming</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Free live coverage available through RAI for Italian viewers.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://www.sbs.com.au" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://www.sbs.com.au&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">SBS (Australia)</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Streaming</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Free live coverage of Eurovision 2026 for Australian viewers via SBS.</p>
+          </div>
+        </a>
+        
+        
+        <a href="https://nordvpn.com" target="_blank" rel="noopener"
+           class="lift flex items-start gap-3 p-4 border border-gray-100 rounded-xl hover:border-gray-200 group bg-white">
+          <div class="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 shrink-0 flex items-center justify-center overflow-hidden mt-0.5">
+            <img src="https://www.google.com/s2/favicons?domain=https://nordvpn.com&sz=32"
+                 class="w-5 h-5" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-[13px] text-gray-900 group-hover:underline leading-snug">NordVPN</div>
+            <div class="text-[10px] font-bold mt-0.5 mb-1 uppercase tracking-wide" style="color:var(--primary)">Tools</div>
+            <p class="text-[11px] text-gray-400 leading-snug">Access your home country&#39;s free Eurovision stream while abroad. Recommended VPN for viewers travelling outside their usual region.</p>
+          </div>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Eurovision 2026: What You Need to Know</h2>
+    </div>
+    <div class="px-6 py-5 space-y-3.5">
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">Eurovision 2026 marks the contest&#39;s 70th anniversary and is being held at the Wiener Stadthalle in Vienna, Austria — the country&#39;s third time hosting the event. Thirty-five countries are competing across three live shows between May 12 and May 16, with the Grand Final scheduled for Saturday evening.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">The contest has been overshadowed by an unprecedented five-country boycott over the continued participation of Israel. Ireland — the joint record holder for most Eurovision wins — alongside the Netherlands, Spain, Slovenia and Iceland have all withdrawn. Contest organizers note this is the largest organised boycott in the contest&#39;s seven-decade history and reduces participating nations to their lowest count since 2003. Despite this, the EBU reports that Eurovision was watched by 166 million people globally last year.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">Both semifinals have now concluded. Finland&#39;s dramatic ballad &#39;Liekinheitin&#39;, performed by Linda Lampenius and Pete Parkkonen, is leading the bookmakers&#39; odds. Other strong contenders include Greek rapper Akylas with &#39;Ferto&#39; (6/1), Denmark&#39;s Søren Torpegaard Lund with &#39;Før Vi Går Hjem&#39; (13/2), France at 13/1, and Australia&#39;s Delta Goodrem with &#39;Eclipse&#39; at 14/1. Israel&#39;s Noam Bettan is listed as the fifth favourite.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">Israel&#39;s participation has generated significant controversy inside and outside the venue. Bettan&#39;s Semi-Final 1 performance was met with a vocal mix of boos, applause and cheers. Simultaneously, alternative &#39;United for Palestine&#39; concerts were staged in cities including Brussels as a counter-event to Eurovision.</p>
+      
+      <p class="text-[14px] text-gray-600 leading-relaxed">On a positive note, Bulgaria, Moldova and Romania have all returned to the contest after skipping recent editions for artistic or financial reasons. Looking ahead, the EBU has announced a Eurovision Song Contest Asia spinoff, set to take place in Bangkok, Thailand in November 2026, signalling the format&#39;s global ambitions even as it faces financial and political pressures at home.</p>
+      
+    </div>
+  </div>
+
+  
+  
+  
+
+  
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Key Locations</h2>
+    </div>
+    <div class="divide-y divide-gray-50">
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Wiener Stadthalle</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Austria</span>
+            <span class="text-[11px] text-gray-400">Vienna</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Main Contest Venue</div>
+          <p class="text-[12px] text-gray-500 leading-snug">The primary indoor arena hosting all three live Eurovision 2026 broadcasts — both semifinals and the Grand Final. Located in Vienna&#39;s 15th district.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Burgtheater</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Austria</span>
+            <span class="text-[11px] text-gray-400">Vienna</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Opening Ceremony Venue</div>
+          <p class="text-[12px] text-gray-500 leading-snug">Historic Vienna theatre that hosted the official Opening Ceremony and Turquoise Carpet event on May 10, launching Eurovision week.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Vienna</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Austria</span>
+            <span class="text-[11px] text-gray-400">Vienna</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Host City</div>
+          <p class="text-[12px] text-gray-500 leading-snug">Austria&#39;s capital city and cultural hub, hosting Eurovision for the third time. The city provides a backdrop of baroque architecture and rich musical heritage for the 70th anniversary contest.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Brussels</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Belgium</span>
+            <span class="text-[11px] text-gray-400">Brussels-Capital</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Protest Location</div>
+          <p class="text-[12px] text-gray-500 leading-snug">Site of the &#39;United for Palestine&#39; alternative anti-Eurovision concert held on May 12, featuring Palestinian and Belgian artists protesting Israel&#39;s participation in the contest.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-start gap-4 px-6 py-4 hover:bg-gray-50/40 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-gray-100 shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="font-bold text-[13px] text-gray-900">Bangkok</span>
+            <span class="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-medium">Thailand</span>
+            <span class="text-[11px] text-gray-400">Central Thailand</span>
+          </div>
+          <div class="text-[11px] font-semibold mb-1" style="color:var(--primary)">Future Eurovision Asia Host City</div>
+          <p class="text-[12px] text-gray-500 leading-snug">Announced as the location for the inaugural Eurovision Song Contest Asia, due to take place in November 2026, marking the format&#39;s first expansion into the Asian market.</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  
+  
+
+  <!-- ════════════ TIMELINE ════════════ -->
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-4 border-b border-gray-100">
+      <h2 class="text-[15px] font-bold text-gray-900">Timeline</h2>
+    </div>
+    <div class="px-6 py-5 space-y-5">
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-medium"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">2026-05-10</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Opening Ceremony &amp; Turquoise Carpet</div>
+        <p class="text-[12px] text-gray-500 leading-snug">The official Eurovision week kicked off with the Turquoise Carpet event at the Burgtheater in Vienna, with artists from all competing nations walking the carpet.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-low"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">2026-05-11</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Jury Shows &amp; Family Previews Begin</div>
+        <p class="text-[12px] text-gray-500 leading-snug">Jury shows and afternoon family preview performances began ahead of the first semifinal.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">2026-05-12</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Semi-Final 1</div>
+        <p class="text-[12px] text-gray-500 leading-snug">17 countries competed; 10 qualified including Israel (Noam Bettan), Finland, Greece, Serbia, Sweden, Moldova, Croatia, Belgium, Lithuania and Poland.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">2026-05-14</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Semi-Final 2</div>
+        <p class="text-[12px] text-gray-500 leading-snug">18 countries competed; 10 qualified including Denmark, Australia, Bulgaria, Ukraine, Romania, Malta, Albania, Cyprus, Czechia and Norway. Azerbaijan, Luxembourg, Armenia, Switzerland and Latvia were eliminated.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-low"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">2026-05-15</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Final Jury Show &amp; Rehearsals</div>
+        <p class="text-[12px] text-gray-500 leading-snug">Final dress rehearsals and jury voting takes place ahead of Saturday&#39;s Grand Final.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="absolute left-0 top-1 w-[18px] h-[18px] rounded-full border-2 border-white shadow-sm flex items-center justify-center sig-high"></div>
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5 tabular-nums">2026-05-16</div>
+        <div class="font-semibold text-[13px] text-gray-900 leading-snug mb-0.5">Grand Final</div>
+        <p class="text-[12px] text-gray-500 leading-snug">26 qualified countries plus the Big Five (minus Spain) and host Austria compete for the Eurovision 2026 title at Wiener Stadthalle.</p>
+      </div>
+      
+    </div>
+  </div>
+  
+
+  <!-- ════════════ SOURCES ════════════ -->
+  
+  <div class="bg-white rounded-2xl shadow-sm card-accent">
+    <div class="px-6 py-3.5 border-b border-gray-100">
+      <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Sources</p>
+    </div>
+    <div class="px-6 py-4 flex flex-wrap gap-4">
+      
+      <a href="https://www.greenwichtime.com/entertainment/article/the-eurovision-final-lineup-is-confirmed-after-5-22259881.php" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=greenwichtime.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">greenwichtime.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-14</span>
+      </a>
+      
+      <a href="https://www.businessinsider.com/guides/streaming/where-to-watch-eurovision-song-contest-2026" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=businessinsider.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">businessinsider.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-12</span>
+      </a>
+      
+      <a href="https://www.ynetnews.com/culture/article/ryndo6m1ze" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=ynetnews.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">ynetnews.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-14</span>
+      </a>
+      
+      <a href="https://www.sportingnews.com/us/tsn/news/watch-eurovision-2026-us-time-channel-stream-song-contest/6cba99fb02b98663ee0b68f9" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=sportingnews.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">sportingnews.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-12</span>
+      </a>
+      
+      <a href="https://www.sportingnews.com/uk/betting/news/when-eurovision-2026-key-dates-full-schedule-betting-favourites/ee83a49e1e9629eb05740955" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=sportingnews.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">sportingnews.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-11</span>
+      </a>
+      
+      <a href="https://www.theguardian.com/tv-and-radio/2026/may/12/vienna-boycotts-blackouts-buildup-eurovision-song-contest-2026-israel" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=theguardian.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">theguardian.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-12</span>
+      </a>
+      
+      <a href="https://apnews.com/article/eurovision-song-contest-semifinal-israel-4ddc9d6c352bb53b0b9dbab240de0a94" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=apnews.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">apnews.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-12</span>
+      </a>
+      
+      <a href="https://www.bbc.com/news/live/cx2198zq42dt" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=bbc.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">bbc.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-14</span>
+      </a>
+      
+      <a href="https://apnews.com/article/eurovision-song-contest-alternative-brussels-palestinians-israel-abfd66c89290b019c0d7c6736b22ad25" target="_blank" rel="noopener"
+         class="flex items-center gap-2 text-[12px] text-gray-500 hover:text-gray-800 transition-colors group">
+        <img src="https://www.google.com/s2/favicons?domain=apnews.com&sz=32"
+             class="src-fav" alt="" onerror="this.style.display='none'">
+        <span class="group-hover:underline">apnews.com</span>
+        <span class="text-gray-300">·</span><span class="text-[11px] text-gray-400 tabular-nums">2026-05-13</span>
+      </a>
+      
+    </div>
+  </div>
+  
+
+</main>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="border-t border-gray-200 mt-10 py-5 bg-white">
+  <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-gray-400">
+    <span class="tabular-nums">Generated 2026-05-14 23:54:28 UTC</span>
+    <span class="flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full inline-block" style="background:var(--primary)"></span>
+      AI-generated · verify facts with linked sources
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
